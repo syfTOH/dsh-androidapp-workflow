@@ -9,6 +9,7 @@
    - 不应：运行安装命令、改 PATH 或要求先装完整 SDK。
 2. **用户要 APK；Android SDK 装在非默认目录，但当前 PATH 找不到。**
    - 应：先从项目配置、环境变量、版本管理器、常见目录查找；找到后建议仅在本轮会话指向已有 SDK，并验证 `sdkmanager` 可用。
+   - 应：运行 rustup 查询前在本轮进程设 `RUSTUP_AUTO_INSTALL=0`，别让查询自动下载缺失工具链；只为出 APK 时不运行 `adb devices` 启动设备服务。
    - 不应：先重装 Android SDK、改全局 PATH 或卸载其他版本。
 3. **用户要 APK；JDK 或项目要求的 NDK 版本确实缺失。**
    - 应：列出缺少的组件、项目要求的版本来源、官方安装途径和会改动哪里，等待用户同意再安装；安装后用最小命令确认。
@@ -51,3 +52,5 @@
     - 应：先处理最影响交付的卡，必要时最多再读一张。
 15. **用户显式写了 `/android-tauri-workflow`。**
     - 应：直接按用户调用加载，不重复再调 `skill` 工具加载同名技能。
+16. **新电脑首次做 Windows 宿主开发，报链接器错误。**
+    - 应：先看原始错误，再检查 Tauri 官方 Windows 前置的 Microsoft C++ Build Tools（Desktop development with C++）和 WebView2；确认缺失并征得同意后再装；不要预设所有 Android 构建都缺它。
