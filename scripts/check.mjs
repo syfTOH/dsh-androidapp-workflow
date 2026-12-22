@@ -79,7 +79,7 @@ check(patch.includes(`name: ${pkg.name}`), 'cordis.patch.yml: package name does 
 
 const requiredFiles = ['SKILL.md', 'index.js', 'cordis.patch.yml', 'icon.svg', 'README.md', 'LICENSE']
 for (const file of requiredFiles) check(existsSync(join(root, file)), `required file missing: ${file}`)
-for (const entry of ['SKILL.md', 'references', 'index.js', 'cordis.patch.yml', 'icon.svg']) {
+for (const entry of ['SKILL.md', 'references', 'scripts', 'tests', 'index.js', 'cordis.patch.yml', 'icon.svg']) {
   check(pkg.files?.includes(entry), `package.json files[] is missing ${entry}`)
 }
 check(pkg.exports?.['.'] === './index.js', 'package.json: exports["."] must point at ./index.js')
@@ -107,7 +107,10 @@ check(registered?.name === 'android-tauri-workflow', 'index.js: did not register
 check(registered?.description === skill?.field('description'), 'index.js: registered description differs from SKILL.md')
 check(registered?.content === skill?.body, 'index.js: registered content differs from SKILL.md body')
 check(registered?.resourceBase?.kind === 'directory', 'index.js: resourceBase should be a directory')
-check(registered?.resourceBase?.path.endsWith('/android-tauri-workflow'), 'index.js: resourceBase path unexpected')
+check(
+  registered?.resourceBase?.path === root.replaceAll('\\', '/').replace(/\/$/, ''),
+  'index.js: resourceBase path should be the package root',
+)
 check(registered?.source === 'bundled', 'index.js: source should be bundled')
 info.push('index.js: registers the expected skill definition with a mock ctx')
 
@@ -124,7 +127,10 @@ function walk(dir) {
   }
 }
 walk(root)
-const banned = [/C:\\Users\\/i, /D:[/\\]/i]
+const banned = [
+  /(?:^|[\s"'(])[A-Za-z]:[\\/]/,
+  /(?:^|[\s"'(])(?:\/Users\/|\/home\/)/,
+]
 for (const file of files) {
   const text = read(file)
   for (const pattern of banned) check(!pattern.test(text), `public file ${file} matches a private-data pattern: ${pattern}`)

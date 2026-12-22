@@ -16,6 +16,8 @@
   "files": [
     "SKILL.md",
     "references",
+    "scripts",
+    "tests",
     "index.js",
     "cordis.patch.yml",
     "locale/*.json",

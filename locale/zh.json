@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Android/Tauri 开发工作流",
-    "description": "加入 android-tauri-workflow 技能，用于在 Windows 上开发、构建、调试和验证 Tauri 2 Android 应用。它提供环境检查与验证指引，本身不安装工具链，也不修改项目。"
+    "description": "加入 android-tauri-workflow 技能，用于在 Windows 上开发、构建、调试和验证 Tauri 2 Android 应用。任务里提及 android-tauri-workflow 或输入 /android-tauri-workflow 即可触发；它提供环境检查与验证指引，本身不安装工具链，也不修改项目。"
   }
 }

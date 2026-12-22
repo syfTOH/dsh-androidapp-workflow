@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Android/Tauri workflow",
-    "description": "Adds the android-tauri-workflow skill for building, debugging, and verifying Tauri 2 Android apps on Windows. It guides environment checks and verification; it does not install toolchains or change projects by itself."
+    "title": "Android/Tauri workflow (Chinese guide)",
+    "description": "Adds the Chinese-language android-tauri-workflow skill for Windows Tauri 2 Android projects: environment checks, builds, native UI, data rules and verification. Mention android-tauri-workflow in a task or invoke /android-tauri-workflow. It does not install toolchains or change projects by itself."
   }
 }

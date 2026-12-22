@@ -55,7 +55,7 @@ git clone $repo $target
 
 1. 安装后开一个新会话，确认技能目录里出现 `android-tauri-workflow`。
 2. 可以显式调用 `/android-tauri-workflow`，或直接问：“用 android-tauri-workflow 看一下这个项目，先不要改代码／构建。”
-3. 更新：市场安装用市场更新；克隆安装 `git pull`；本地目录安装更新源文件即可。
+3. 更新：市场安装用市场更新；克隆安装用 `git pull`（正文每次加载重读）。经本地目录／bundle 安装时，`index.js` 在启用时读取一次正文，更新源文件后需让 DSH 重新加载该 bundle（如重新启用或重启 DSH）才生效，必要时重新安装。
 4. 卸载：市场卸载；克隆安装删除对应技能目录。若同时装了市场 bundle，请确认卸载的是哪一份。
 
 ## 使用方式
@@ -92,7 +92,7 @@ git clone $repo $target
 
 - 启用 bundle 只会在会话技能目录里注册一个 skill；不新增模型工具、不联网、不修改项目文件、不保存数据。
 - `index.js` 在启用时读取包内的 `SKILL.md`，并把它注册到 DSH 的 skills 服务。
-- 使用技能后，agent 可能按你的授权在本机运行只读探测命令；安装软件、改环境变量、清缓存等动作受 DSH 自己的权限与你本轮的确认约束。
+- 使用技能后，agent 可能按你的授权在本机运行低副作用探测命令；安装软件、改环境变量、清缓存等动作受 DSH 自己的权限与你本轮的确认约束。
 - 不收集遥测。
 
 ## 开发与验证
@@ -102,7 +102,7 @@ npm run check
 npm pack --dry-run
 ```
 
-自检覆盖：frontmatter、描述长度、引用文件存在性、体积提示、公开文件敏感词扫描。手工情境见 [`tests/scenarios.md`](tests/scenarios.md)。
+自检覆盖：frontmatter、描述长度、引用文件存在性、体积提示，以及有限的路径／邮箱／私钥标记扫描（启发式，仍需人工复核）。手工情境见 [`tests/scenarios.md`](tests/scenarios.md)。
 
 v0.1.0 已完成本机 Windows + DSH `0.3.0-rc.4` 的静态检查、项目级技能发现与 `skill` 加载、隔离 profile 中的 bundle 安装与配置合成，以及对 `index.js` 注册函数的模拟验证。真实 Android 构建、真机和其它 DSH 版本不在这次验收范围内，按具体项目另行验证。欢迎通过 issue／PR 反馈，但请勿提交原始日志、密钥、token 或个人信息。
 
