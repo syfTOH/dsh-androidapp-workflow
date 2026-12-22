@@ -1,0 +1,113 @@
+# Android/Tauri 开发工作流 Skill
+
+<img src="icon.svg" width="72" height="72" alt="Android/Tauri workflow icon">
+
+一个给 **DeepSeek Harness（DSH）** 使用的本地 skill：面向 Windows 上的 **Tauri 2 Android + Vite/TypeScript** 项目（按需涉及 Rust、SQLite），把真实项目里反复踩到的坑整理成**按需加载、带边界、可验收**的工作流。
+
+> 社区项目，非 DeepSeek 或 Google 官方项目。
+
+## 它解决什么
+
+- 先确认本轮到底要不要原生构建；用户说“不编译／只预览”时不乱跑昂贵构建。
+- 在新电脑或非默认工具链上定位 Node、Rust、JDK、Android SDK／NDK 等环境；缺工具时按条件跳过，或在**用户同意后**做最小修复。
+- 不先重装依赖、不先全量打包：先读错误原文、上一条成功命令和项目自己的版本约束。
+- 业务规则：单一事实来源、具体值断言、幂等／删除语义、时间测试、真实 SQLite 验证。
+- 原生界面：WebView、安全区、窄屏、动画与 UI 状态；只在真机验证之后才说真机可用。
+- 交付：分层验证、清理前先保住成品、签名凭据不进日志、未运行的验证不报通过。
+
+## 适用范围
+
+- 首版只面向 **Windows + DeepSeek Harness**；以本机 DSH `0.3.0-rc.4` 为验证基线，其他版本未实测。
+- 面向 Tauri 2 Android 项目，前端通常为 Vite + TypeScript，按需涉及 Rust、SQLite。
+- 不覆盖纯原生 Kotlin、Flutter、React Native、iOS 或普通非 Tauri 项目。
+- 它是指导 skill，**不捆绑编译器或 SDK**。首次构建仍需要本机有或由用户同意安装 JDK、Android SDK／NDK、Rust 等工具。
+- 规则是带条件的历史经验，不是对所有版本、设备和项目的保证；现场事实和错误原文优先。
+
+## 安装
+
+**任选一种方式，不要同时用不同来源安装同一个技能名**，否则会在 DSH 里形成同名技能。
+
+### 方式一：插件市场（上架后）
+
+在 DSH 的「插件 → 插件市场」搜索 **Android/Tauri 开发工作流** 或 `dsh-android-tauri-workflow` 并安装。若暂时搜不到，请用下面的 Git 方式。
+
+### 方式二：克隆到 DSH 技能目录
+
+用户级技能根目录通常是 `~/.dsh/skills`；若设置了 `DSH_HOME`，则是 `<DSH_HOME>/skills`。Windows PowerShell 示例：
+
+```powershell
+$dshHome = if ($env:DSH_HOME) { $env:DSH_HOME } else { Join-Path $env:USERPROFILE '.dsh' }
+$target = Join-Path $dshHome 'skills\android-tauri-workflow'
+$repo = '<本仓库的 Git 地址>'
+New-Item -ItemType Directory -Force (Split-Path $target) | Out-Null
+git clone $repo $target
+```
+
+也可以只在某个项目里试用：把仓库放到 `<项目根>/.dsh/skills/android-tauri-workflow`。DSH 的“项目根”是最近的含 `.git` 的祖先目录；没有 `.git` 时取当前工作目录。
+
+克隆方式不需要 `npm install`、构建或任何运行时代码。
+
+### 方式三：从本地目录安装 bundle（开发／试用）
+
+仓库根目录本身也是 DSH bundle，声明了 `dsh.bundle`。可在 DSH 的插件管理界面添加本地目录，或使用插件市场的 GitHub 安装入口（待仓库发布后）。这种方式会通过一个很小的 Host provider 注册随包的 `SKILL.md`，适合验证插件市场分发路径。
+
+### 确认安装、更新与卸载
+
+1. 安装后开一个新会话，确认技能目录里出现 `android-tauri-workflow`。
+2. 可以显式调用 `/android-tauri-workflow`，或直接问：“用 android-tauri-workflow 看一下这个项目，先不要改代码／构建。”
+3. 更新：市场安装用市场更新；克隆安装 `git pull`；本地目录安装更新源文件即可。
+4. 卸载：市场卸载；克隆安装删除对应技能目录。若同时装了市场 bundle，请确认卸载的是哪一份。
+
+## 使用方式
+
+`SKILL.md` 只有短入口。模型根据描述决定是否加载；加载后先做六步循环，再按问题只读一张相关参考卡（默认 1 张，最多 2 张）：
+
+| 何时需要 | 参考卡 |
+|---|---|
+| 首次配置、找不到工具、缺 JDK／SDK／NDK／Rust／Node／adb | [`references/environment-setup.md`](references/environment-setup.md) |
+| 构建失败、ABI／缓存／体积、构建代价、核对 APK | [`references/environment-build.md`](references/environment-build.md) |
+| WebView、安全区、窄屏、动画、界面状态 | [`references/native-ui.md`](references/native-ui.md) |
+| 业务规则、数据、SQLite、幂等、日期、双实现一致性 | [`references/logic-data.md`](references/logic-data.md) |
+| 验证等级、真机复验、清理、签名凭据、交付 | [`references/verification-delivery.md`](references/verification-delivery.md) |
+
+环境相关的一条硬边界：**不静默安装大体积 SDK／NDK、不改全局 PATH／注册表、不代用户接受许可证**。缺失阻断交付时，agent 应先说明要装什么、从哪装、会改动哪里，用户同意后才执行并验证。
+
+## 仓库内容
+
+| 文件 | 作用 |
+|---|---|
+| [`SKILL.md`](SKILL.md) | 短入口：六步循环、环境门、路由、总红线 |
+| [`references/`](references/) | 按需加载的五张参考卡 |
+| [`index.js`](index.js) | 薄 bundle provider：只读取并注册随包的 `SKILL.md` |
+| [`cordis.patch.yml`](cordis.patch.yml) | bundle 的 DSH 插件行 |
+| [`package.json`](package.json) | `dsh.bundle` 声明、MIT 许可、打包文件清单 |
+| [`locale/`](locale/) | 插件管理器的中英文标题与说明 |
+| [`icon.svg`](icon.svg) | 原创插件图标 |
+| [`scripts/check.mjs`](scripts/check.mjs) | 无依赖的文本／仓库自检 |
+| [`tests/scenarios.md`](tests/scenarios.md) | 手工验收情境与预期行为 |
+
+公开仓库不包含原始日志、私有取证台账、任何密钥或口令。
+
+## 环境、权限与隐私
+
+- 启用 bundle 只会在会话技能目录里注册一个 skill；不新增模型工具、不联网、不修改项目文件、不保存数据。
+- `index.js` 在启用时读取包内的 `SKILL.md`，并把它注册到 DSH 的 skills 服务。
+- 使用技能后，agent 可能按你的授权在本机运行只读探测命令；安装软件、改环境变量、清缓存等动作受 DSH 自己的权限与你本轮的确认约束。
+- 不收集遥测。
+
+## 开发与验证
+
+```powershell
+npm run check
+npm pack --dry-run
+```
+
+自检覆盖：frontmatter、描述长度、引用文件存在性、体积提示、公开文件敏感词扫描。手工情境见 [`tests/scenarios.md`](tests/scenarios.md)。
+
+v0.1.0 已完成本机 Windows + DSH `0.3.0-rc.4` 的静态检查、项目级技能发现与 `skill` 加载、隔离 profile 中的 bundle 安装与配置合成，以及对 `index.js` 注册函数的模拟验证。真实 Android 构建、真机和其它 DSH 版本不在这次验收范围内，按具体项目另行验证。欢迎通过 issue／PR 反馈，但请勿提交原始日志、密钥、token 或个人信息。
+
+## 许可
+
+[MIT](LICENSE) © 2026 android-tauri-workflow contributors
+
+采用 MIT 就意味着：任何个人、组织或工具都可以依许可证使用、修改和再分发本 skill，包括我们不认同其做法的组织。

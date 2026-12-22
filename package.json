@@ -1,0 +1,44 @@
+{
+  "name": "dsh-android-tauri-workflow",
+  "version": "0.1.0",
+  "description": "DeepSeek Harness skill for Tauri 2 Android development on Windows",
+  "license": "MIT",
+  "author": "android-tauri-workflow contributors",
+  "type": "module",
+  "icon": "./icon.svg",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "SKILL.md",
+    "references",
+    "index.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg"
+  ],
+  "scripts": {
+    "check": "node scripts/check.mjs"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-skill",
+    "tauri",
+    "android",
+    "windows"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.4",
+    "node": ">=20"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
