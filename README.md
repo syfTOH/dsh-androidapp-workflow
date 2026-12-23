@@ -9,6 +9,7 @@
 ## 它解决什么
 
 - 先确认本轮到底要不要原生构建；用户说“不编译／只预览”时不乱跑昂贵构建。
+- 面对“做一个某某 app”的模糊许愿：先复述目的、只问少量关键问题并给默认选项，提交包含 MVP、非目标、数据与验收标准的短计划；用户确认前不写实现、不装环境、不构建。
 - 计划确认后、开工前主动问清交付路径：先做「功能逻辑 + 页面预览版」还是直接构建 APK。先预览时在浏览器伪设备里迭代到功能冻结，再经确认才打包，减少改功能后的重复构建。
 - 在新电脑或非默认工具链上定位 Node、Rust、JDK、Android SDK／NDK 等环境；缺工具时按条件跳过，或在**用户同意后**做最小修复。
 - 不先重装依赖、不先全量打包：先读错误原文、上一条成功命令和项目自己的版本约束。
@@ -65,6 +66,7 @@ git clone $repo $target
 
 | 何时需要 | 参考卡 |
 |---|---|
+| 模糊许愿、从空目录做新 app、“你看着办” | [`references/wish-to-plan.md`](references/wish-to-plan.md) |
 | 计划确认后选先预览还是直接打包、轻量模拟验证、减少重复打包 | [`references/preview-first.md`](references/preview-first.md) |
 | 首次配置、找不到工具、缺 JDK／SDK／NDK／Rust／Node／adb | [`references/environment-setup.md`](references/environment-setup.md) |
 | 构建失败、ABI／缓存／体积、构建代价、核对 APK | [`references/environment-build.md`](references/environment-build.md) |
@@ -79,8 +81,9 @@ git clone $repo $target
 | 文件 | 作用 |
 |---|---|
 | [`SKILL.md`](SKILL.md) | 短入口：六步循环、环境门、路由、总红线 |
-| [`references/`](references/) | 按需加载的六张参考卡 |
+| [`references/`](references/) | 按需加载的七张参考卡 |
 | [`templates/light-preview-smoke.mjs`](templates/light-preview-smoke.mjs) | 可选浏览器伪设备冒烟：390／360／320 视口溢出、页面错误、截图 |
+| [`templates/WORKLOG.md`](templates/WORKLOG.md) | 可复制的工作日志模板（真实工作、验证等级、遇到的问题） |
 | [`index.js`](index.js) | 薄 bundle provider：只读取并注册随包的 `SKILL.md` |
 | [`cordis.patch.yml`](cordis.patch.yml) | bundle 的 DSH 插件行 |
 | [`package.json`](package.json) | `dsh.bundle` 声明、MIT 许可、打包文件清单 |
@@ -108,7 +111,7 @@ npm pack --dry-run
 
 自检覆盖：frontmatter、描述长度、引用文件存在性、体积提示，以及有限的路径／邮箱／私钥标记扫描（启发式，仍需人工复核）。手工情境见 [`tests/scenarios.md`](tests/scenarios.md)。
 
-v0.2.0 在一次真实天气 app 实验中，按本 skill 从空目录完成 Tauri 2 + Vite／TS 开发、Android arm64 debug APK 构建，并收到用户反馈真机验收通过（未附详细设备版本与逐步日志）。v0.3.0 增加预览先行流程和浏览器伪设备轻量冒烟模板；模板不等于 Android 模拟器，原生专属行为仍按真机复验。v0.1.0 已完成本机 Windows + DSH `0.3.0-rc.4` 的静态检查、项目级技能发现与 `skill` 加载、隔离 profile 中的 bundle 安装与配置合成，以及对 `index.js` 注册函数的模拟验证。其它 DSH 版本、设备和发布签名按具体项目另行验证。欢迎通过 issue／PR 反馈，但请勿提交原始日志、密钥、token 或个人信息。
+v0.2.0 在一次真实天气 app 实验中，按本 skill 从空目录完成 Tauri 2 + Vite／TS 开发、Android arm64 debug APK 构建，并收到用户反馈真机验收通过（未附详细设备版本与逐步日志）。v0.3.0 增加预览先行流程和浏览器伪设备轻量冒烟模板；模板不等于 Android 模拟器，原生专属行为仍按真机复验。v0.4.0 增加“许愿式开发”的需求梳理步骤和工作日志模板。v0.1.0 已完成本机 Windows + DSH `0.3.0-rc.4` 的静态检查、项目级技能发现与 `skill` 加载、隔离 profile 中的 bundle 安装与配置合成，以及对 `index.js` 注册函数的模拟验证。其它 DSH 版本、设备和发布签名按具体项目另行验证。欢迎通过 issue／PR 反馈，但请勿提交原始日志、密钥、token 或个人信息。
 
 ## 许可
 

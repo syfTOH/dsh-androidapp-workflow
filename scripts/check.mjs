@@ -81,7 +81,7 @@ check(patch.includes(`name: ${pkg.name}`), 'cordis.patch.yml: package name does 
 const skillVersion = new RegExp(`\\n  version: "?${pkg.version.replaceAll('.', '\\.')}"?\\n`)
 check(skill != null && skillVersion.test(`\n${skill.data}\n`), 'SKILL.md metadata.version must match package.json version')
 
-const requiredFiles = ['SKILL.md', 'index.js', 'cordis.patch.yml', 'icon.svg', 'README.md', 'LICENSE', 'CHANGELOG.md', 'templates/light-preview-smoke.mjs']
+const requiredFiles = ['SKILL.md', 'index.js', 'cordis.patch.yml', 'icon.svg', 'README.md', 'LICENSE', 'CHANGELOG.md', 'templates/light-preview-smoke.mjs', 'templates/WORKLOG.md']
 for (const file of requiredFiles) check(existsSync(join(root, file)), `required file missing: ${file}`)
 for (const entry of ['SKILL.md', 'CHANGELOG.md', 'references', 'templates', 'scripts', 'tests', 'index.js', 'cordis.patch.yml', 'icon.svg']) {
   check(pkg.files?.includes(entry), `package.json files[] is missing ${entry}`)
