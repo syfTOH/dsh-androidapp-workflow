@@ -17,7 +17,7 @@
 
 1. 先读项目的版本约束：README／CI、`package.json`（`packageManager`、`engines`）与锁文件、`rust-toolchain*`、`Cargo.toml`、Gradle wrapper 与 `build.gradle*`、`tauri.conf.json`。版本以项目为准，没有约束才考虑当前官方稳定版。
 2. 查当前命令：`Get-Command <命令> -All` 或 `where.exe <命令>`；再查相关环境变量是否指向真实目录：`JAVA_HOME`、`ANDROID_HOME`、`ANDROID_SDK_ROOT`、`ANDROID_NDK_HOME`、`NDK_HOME`、`RUSTUP_HOME`、`CARGO_HOME`。
-3. 运行 rustup 查询前先在本轮进程设 `RUSTUP_AUTO_INSTALL=0`（rustup 缺工具链时默认可能自动下载安装）。然后再跑 `rustup show`、`rustup target list --installed`。SDK 可用 `sdkmanager --list_installed` 查已装项。
+3. 运行 rustup 查询前先在本轮进程设 `RUSTUP_AUTO_INSTALL=0`（rustup 缺工具链时默认可能自动下载安装）。然后再跑 `rustup show`、`rustup target list --installed`。如果 `rustup` 本身不在 PATH，别把它当作 Rust 不可用：直接查 `cargo --version`、`rustc --version` 或已知绝对路径；用 `rustc --print sysroot` 找到 sysroot 后，看 `lib\rustlib\<target>\lib` 是否有目标标准库。已有 cargo/rustc 和目标库可继续构建，不要仅为补 rustup 而安装或改 PATH。SDK 可用 `sdkmanager --list_installed` 查已装项。
 4. `adb devices` 并非无副作用：它会启动 adb server，可能生成 adb key、触发手机授权。只在用户确实要求安装／调试／真机验证时才运行；只做 APK 时最多确认 adb 可执行文件存在，不启动它。
 5. Gradle 用项目自带 wrapper；不要先装一个全局 Gradle。首次运行 wrapper 可能联网下载，也按有副作用对待。
 6. 还没找到时，查官方默认目录、用户上次成功构建用的目录、IDE 里的 SDK 设置或项目脚本；有限范围查找即可，别把限深扫描“没找到”当成不存在。最后再问用户确切路径。
@@ -35,6 +35,7 @@
 
 - 用户已明确授权“缺的用户级依赖可以装”时，可按其授权执行用户级安装；系统级修改、许可证、可能动到现有工具链的变更仍要单独说明。
 - 不代用户接受 Android SDK 许可；不用非官方镜像或来历不明的工具链；不因为缺件就删除或卸载其他版本。
+- **把警告与失败分开看**：`sdkmanager --list_installed` 可能报 `only understands SDK XML versions up to …` 但退出 0 并列出组件；Gradle／Kotlin／AGP 的 deprecation warning 也可能不阻断。先看退出码、原始错误和最终构建结果；如果构建已成功，不要为了消除警告升级或降级整套工具链。记录警告，但不要写成失败。
 - 安装／修改完成后，用同一条最小命令确认：如 `java -version`、`sdkmanager --list_installed`、`rustup target list --installed`；只有用户确实在做设备步骤时才运行 `adb devices`。必须在新终端验证时，说明新终端的 PATH／环境才生效。
 
 ## 常见缺件的最小修复（先征得同意）
@@ -57,6 +58,7 @@
 | 命令找不到但可能已装 | `Get-Command -All`、相关环境变量、版本管理器、IDE／项目脚本里的路径 | 本轮会话 PATH／环境变量指向已有安装，再查版本 |
 | 新终端有工具、当前终端没有 | 当前 PATH 是否继承到新改动；改的是用户级还是进程级 | 新开终端或在当前会话显式设置；确需持久化时再改用户级并重开终端确认 |
 | 多套 Rust／Cargo 或 rustc 与 cargo 不一致 | `rustup show`（先关自动安装）、`Get-Command rustc,cargo -All`、项目的 `rust-toolchain*` | 选项目指定或匹配的工具链；别卸载其他工具链 |
+| `rustup` 不在 PATH，但 cargo／rustc 可用 | `cargo --version`、`rustc --version`、`rustc --print sysroot`，看目标标准库目录是否存在 | 直接用现有 cargo／rustc 构建，不装 rustup、不改 PATH；原生构建可能照常成功 |
 | 多套 JDK／版本不兼容 | `java -version`、`JAVA_HOME`、Gradle 工具链配置 | 用项目支持的 JDK；优先只看本轮会话覆盖，别改 wrapper 版本 |
 | SDK／NDK 找不到或版本不符 | `ANDROID_HOME`／`ANDROID_SDK_ROOT`、`NDK_HOME`、`sdkmanager --list_installed`、项目配置与错误原文 | 指向已有 SDK；缺哪个包就只装需要的版本，然后重新跑最小构建检查 |
 | 缺 Android Rust target | `rustup target list --installed` 与项目目标 ABI | 列出要添加的 target 并征得同意后 `rustup target add`，再验证目标列表 |

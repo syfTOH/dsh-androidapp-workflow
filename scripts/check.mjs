@@ -68,6 +68,7 @@ for (const file of readdirSync(join(root, 'references')).filter(f => f.endsWith(
 // 2. Bundle manifest and files
 const pkg = JSON.parse(read('package.json'))
 check(pkg.name === 'dsh-android-tauri-workflow', 'package.json: unexpected package name')
+check(typeof pkg.version === 'string' && /^\d+\.\d+\.\d+$/.test(pkg.version), 'package.json: version must be plain SemVer')
 check(pkg.license === 'MIT', 'package.json: license must be MIT')
 check(pkg.dsh?.bundle?.patch === './cordis.patch.yml', 'package.json: dsh.bundle.patch must point at ./cordis.patch.yml')
 check(typeof pkg.engines?.dsh === 'string' && pkg.engines.dsh.length > 0, 'package.json: engines.dsh missing')
@@ -77,9 +78,12 @@ const patch = read('cordis.patch.yml')
 check(patch.includes('id: android-tauri-workflow-skill'), 'cordis.patch.yml: plugin row id missing')
 check(patch.includes(`name: ${pkg.name}`), 'cordis.patch.yml: package name does not match package.json')
 
-const requiredFiles = ['SKILL.md', 'index.js', 'cordis.patch.yml', 'icon.svg', 'README.md', 'LICENSE']
+const skillVersion = new RegExp(`\\n  version: "?${pkg.version.replaceAll('.', '\\.')}"?\\n`)
+check(skill != null && skillVersion.test(`\n${skill.data}\n`), 'SKILL.md metadata.version must match package.json version')
+
+const requiredFiles = ['SKILL.md', 'index.js', 'cordis.patch.yml', 'icon.svg', 'README.md', 'LICENSE', 'CHANGELOG.md']
 for (const file of requiredFiles) check(existsSync(join(root, file)), `required file missing: ${file}`)
-for (const entry of ['SKILL.md', 'references', 'scripts', 'tests', 'index.js', 'cordis.patch.yml', 'icon.svg']) {
+for (const entry of ['SKILL.md', 'CHANGELOG.md', 'references', 'scripts', 'tests', 'index.js', 'cordis.patch.yml', 'icon.svg']) {
   check(pkg.files?.includes(entry), `package.json files[] is missing ${entry}`)
 }
 check(pkg.exports?.['.'] === './index.js', 'package.json: exports["."] must point at ./index.js')

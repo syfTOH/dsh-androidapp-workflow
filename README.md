@@ -85,6 +85,7 @@ git clone $repo $target
 | [`icon.svg`](icon.svg) | 原创插件图标 |
 | [`scripts/check.mjs`](scripts/check.mjs) | 无依赖的文本／仓库自检 |
 | [`tests/scenarios.md`](tests/scenarios.md) | 手工验收情境与预期行为 |
+| [`CHANGELOG.md`](CHANGELOG.md) | 版本变更记录 |
 
 公开仓库不包含原始日志、私有取证台账、任何密钥或口令。
 
@@ -104,7 +105,7 @@ npm pack --dry-run
 
 自检覆盖：frontmatter、描述长度、引用文件存在性、体积提示，以及有限的路径／邮箱／私钥标记扫描（启发式，仍需人工复核）。手工情境见 [`tests/scenarios.md`](tests/scenarios.md)。
 
-v0.1.0 已完成本机 Windows + DSH `0.3.0-rc.4` 的静态检查、项目级技能发现与 `skill` 加载、隔离 profile 中的 bundle 安装与配置合成，以及对 `index.js` 注册函数的模拟验证。真实 Android 构建、真机和其它 DSH 版本不在这次验收范围内，按具体项目另行验证。欢迎通过 issue／PR 反馈，但请勿提交原始日志、密钥、token 或个人信息。
+v0.2.0 在一次真实天气 app 实验中，按本 skill 从空目录完成 Tauri 2 + Vite／TS 开发、Android arm64 debug APK 构建，并收到用户反馈真机验收通过（未附详细设备版本与逐步日志）。v0.1.0 已完成本机 Windows + DSH `0.3.0-rc.4` 的静态检查、项目级技能发现与 `skill` 加载、隔离 profile 中的 bundle 安装与配置合成，以及对 `index.js` 注册函数的模拟验证。其它 DSH 版本、设备和发布签名按具体项目另行验证。欢迎通过 issue／PR 反馈，但请勿提交原始日志、密钥、token 或个人信息。
 
 ## 许可
 
