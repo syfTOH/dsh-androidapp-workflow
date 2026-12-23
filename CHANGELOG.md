@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0 — 2026-12-23
+
+- **计划确认后的交付路径必问**：若用户还没选过，开始实现前问一次“先做功能逻辑 + 页面预览版，还是直接构建 APK？”选先预览则迭代到功能冻结并再次得到同意才打包。
+- 新增 `references/preview-first.md`：浏览器伪设备轻量模拟清单、边界、以及真机前的节省策略（先确认高风险需求与数据源、由便宜到贵、功能冻结再打包、原生风险静态预检、最小可行构建、一包多验、批量反馈）。
+- 新增 `templates/light-preview-smoke.mjs`：在项目根用已有 Chrome／Edge 与 `playwright-core`／`playwright` 检查 390／360／320 视口的横向溢出、未捕获页面错误并截图；明确只是浏览器冒烟，不是 Android 模拟器。
+- `SKILL.md` 路由、红线与版本更新；README、tests 增加对应入口与情境。
+
 ## 0.2.0 — 2026-12-23
 
 根据一次真实天气 app 实验（空目录 → Tauri 2 + Vite/TS → Android arm64 debug APK → 用户反馈真机验收通过）补充：
