@@ -5,6 +5,8 @@
 一个给 **DeepSeek Harness（DSH）** 使用的本地 skill：面向 Windows 上的 **Tauri 2 Android + Vite/TypeScript** 项目（按需涉及 Rust、SQLite），把真实项目里反复踩到的坑整理成**按需加载、带边界、可验收**的工作流。
 
 > 社区项目，非 DeepSeek 或 Google 官方项目。
+>
+> GitHub：<https://github.com/syfTOH/dsh-androidapp-workflow>
 
 ## 它解决什么
 
@@ -40,7 +42,7 @@
 ```powershell
 $dshHome = if ($env:DSH_HOME) { $env:DSH_HOME } else { Join-Path $env:USERPROFILE '.dsh' }
 $target = Join-Path $dshHome 'skills\android-tauri-workflow'
-$repo = '<本仓库的 Git 地址>'
+$repo = 'https://github.com/syfTOH/dsh-androidapp-workflow.git'
 New-Item -ItemType Directory -Force (Split-Path $target) | Out-Null
 git clone $repo $target
 ```
@@ -51,7 +53,7 @@ git clone $repo $target
 
 ### 方式三：从本地目录安装 bundle（开发／试用）
 
-仓库根目录本身也是 DSH bundle，声明了 `dsh.bundle`。可在 DSH 的插件管理界面添加本地目录，或使用插件市场的 GitHub 安装入口（待仓库发布后）。这种方式会通过一个很小的 Host provider 注册随包的 `SKILL.md`，适合验证插件市场分发路径。
+仓库根目录本身也是 DSH bundle，声明了 `dsh.bundle`。可在 DSH 的插件管理界面添加本地目录，或使用插件市场的 GitHub 安装入口。这种方式会通过一个很小的 Host provider 注册随包的 `SKILL.md`，适合验证插件市场分发路径。
 
 ### 确认安装、更新与卸载
 

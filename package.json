@@ -4,6 +4,14 @@
   "description": "DeepSeek Harness skill for Tauri 2 Android development on Windows",
   "license": "MIT",
   "author": "android-tauri-workflow contributors",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/syfTOH/dsh-androidapp-workflow.git"
+  },
+  "homepage": "https://github.com/syfTOH/dsh-androidapp-workflow#readme",
+  "bugs": {
+    "url": "https://github.com/syfTOH/dsh-androidapp-workflow/issues"
+  },
   "type": "module",
   "icon": "./icon.svg",
   "main": "./index.js",
