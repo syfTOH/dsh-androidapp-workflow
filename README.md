@@ -1,8 +1,8 @@
-# Android/Tauri 开发工作流 Skill
+# Windows + Android / Tauri 开发工作流 Skill
 
-<img src="icon.svg" width="72" height="72" alt="Android/Tauri workflow icon">
+<img src="icon.svg" width="72" height="72" alt="Windows/Android Tauri workflow icon">
 
-一个给 **DeepSeek Harness（DSH）** 使用的本地 skill：面向 Windows 上的 **Tauri 2 Android + Vite/TypeScript** 项目（按需涉及 Rust、SQLite），把真实项目里反复踩到的坑整理成**按需加载、带边界、可验收**的工作流。
+一个给 **DeepSeek Harness（DSH）** 使用的本地 skill：面向 **Windows 主机上的 Tauri 2 Windows 桌面 + Android 应用 + Vite/TypeScript** 项目（按需涉及 Rust、SQLite），把真实项目里反复踩到的坑整理成**按需加载、带边界、可验收**的工作流。
 
 > 社区项目，非 DeepSeek 或 Google 官方项目。
 >
@@ -12,19 +12,21 @@
 
 - 先确认本轮到底要不要原生构建；用户说“不编译／只预览”时不乱跑昂贵构建。
 - 面对“做一个某某 app”的模糊许愿：先复述目的、只问少量关键问题并给默认选项，提交包含 MVP、非目标、数据与验收标准的短计划；用户确认前不写实现、不装环境、不构建。
-- 计划确认后、开工前主动问清交付路径：先做「功能逻辑 + 页面预览版」还是直接构建 APK。先预览时在浏览器伪设备里迭代到功能冻结，再经确认才打包，减少改功能后的重复构建。
+- 计划确认后、开工前主动问清交付路径：先做「功能逻辑 + 页面预览版」还是直接构建目标平台安装包（Windows／APK）。先预览时在浏览器伪设备里迭代到功能冻结，再经确认才打包，减少改功能后的重复构建。
 - 在新电脑或非默认工具链上定位 Node、Rust、JDK、Android SDK／NDK 等环境；缺工具时按条件跳过，或在**用户同意后**做最小修复。
 - 不先重装依赖、不先全量打包：先读错误原文、上一条成功命令和项目自己的版本约束。
 - 业务规则：单一事实来源、具体值断言、幂等／删除语义、时间测试、真实 SQLite 验证。
 - 原生界面：WebView、安全区、窄屏、动画与 UI 状态；只在真机验证之后才说真机可用。
+- Windows 桌面：补 Windows 构建工具链（MSVC、WebView2）与桌面差异；同一套前端扩到 Windows 之前，先验证桌面端真的能构建、能运行。
+- 双端本地互通：局域网／热点／蓝牙直连、本地账密式配对验证、加密、删除墓碑、冲突合并与失败回滚的设计与验收边界；不引入云端。
 - 交付：分层验证、清理前先保住成品、签名凭据不进日志、未运行的验证不报通过。
 
 ## 适用范围
 
 - 首版只面向 **Windows + DeepSeek Harness**；以本机 DSH `0.3.0-rc.4` 为验证基线，其他版本未实测。
-- 面向 Tauri 2 Android 项目，前端通常为 Vite + TypeScript，按需涉及 Rust、SQLite。
+- 面向 Tauri 2 项目，支持 Android 与 Windows 桌面端，前端通常为 Vite + TypeScript，按需涉及 Rust、SQLite。
 - 不覆盖纯原生 Kotlin、Flutter、React Native、iOS 或普通非 Tauri 项目。
-- 它是指导 skill，**不捆绑编译器或 SDK**。首次构建仍需要本机有或由用户同意安装 JDK、Android SDK／NDK、Rust 等工具。
+- 它是指导 skill，**不捆绑编译器或 SDK**。首次构建仍需要本机有或由用户同意安装 Windows 的 MSVC Build Tools／WebView2、JDK、Android SDK／NDK、Rust 等工具；双端同步协议尚未经过仓库自身的实战验证，规则是设计前置检查。
 - 规则是带条件的历史经验，不是对所有版本、设备和项目的保证；现场事实和错误原文优先。
 
 ## 安装
@@ -75,6 +77,8 @@ git clone $repo $target
 | WebView、安全区、窄屏、动画、界面状态 | [`references/native-ui.md`](references/native-ui.md) |
 | 业务规则、数据、SQLite、幂等、日期、双实现一致性 | [`references/logic-data.md`](references/logic-data.md) |
 | 验证等级、真机复验、清理、签名凭据、交付 | [`references/verification-delivery.md`](references/verification-delivery.md) |
+| Windows 桌面构建、Windows 与 Android 差异、同一套前端扩到桌面 | [`references/windows-desktop.md`](references/windows-desktop.md) |
+| Windows+Android 本地数据互通、账密式配对、局域网／蓝牙、合并冲突 | [`references/local-sync.md`](references/local-sync.md) |
 
 环境相关的一条硬边界：**不静默安装大体积 SDK／NDK、不改全局 PATH／注册表、不代用户接受许可证**。缺失阻断交付时，agent 应先说明要装什么、从哪装、会改动哪里，用户同意后才执行并验证。
 
@@ -83,7 +87,7 @@ git clone $repo $target
 | 文件 | 作用 |
 |---|---|
 | [`SKILL.md`](SKILL.md) | 短入口：六步循环、环境门、路由、总红线 |
-| [`references/`](references/) | 按需加载的七张参考卡 |
+| [`references/`](references/) | 按需加载的九张参考卡 |
 | [`templates/light-preview-smoke.mjs`](templates/light-preview-smoke.mjs) | 可选浏览器伪设备冒烟：390／360／320 视口溢出、页面错误、截图 |
 | [`templates/WORKLOG.md`](templates/WORKLOG.md) | 可复制的工作日志模板（真实工作、验证等级、遇到的问题） |
 | [`index.js`](index.js) | 薄 bundle provider：只读取并注册随包的 `SKILL.md` |
@@ -113,7 +117,7 @@ npm pack --dry-run
 
 自检覆盖：frontmatter、描述长度、引用文件存在性、体积提示，以及有限的路径／邮箱／私钥标记扫描（启发式，仍需人工复核）。手工情境见 [`tests/scenarios.md`](tests/scenarios.md)。
 
-v0.2.0 在一次真实天气 app 实验中，按本 skill 从空目录完成 Tauri 2 + Vite／TS 开发、Android arm64 debug APK 构建，并收到用户反馈真机验收通过（未附详细设备版本与逐步日志）。v0.3.0 增加预览先行流程和浏览器伪设备轻量冒烟模板；模板不等于 Android 模拟器，原生专属行为仍按真机复验。v0.4.0 增加“许愿式开发”的需求梳理步骤和工作日志模板。v0.5.0 根据第二轮许愿式实验（多轮预览迭代、纯 Web 预览接 Tauri、debug APK 瘦身到 32.31 MiB、用户反馈真机验证通过；手机平台提示未通过开发者验证但用户明确不影响安装、不作为必解决项）继续补充构建、验证和交付边界。v0.1.0 已完成本机 Windows + DSH `0.3.0-rc.4` 的静态检查、项目级技能发现与 `skill` 加载、隔离 profile 中的 bundle 安装与配置合成，以及对 `index.js` 注册函数的模拟验证。其它 DSH 版本、设备和发布签名按具体项目另行验证。欢迎通过 issue／PR 反馈，但请勿提交原始日志、密钥、token 或个人信息。
+v0.2.0 在一次真实天气 app 实验中，按本 skill 从空目录完成 Tauri 2 + Vite／TS 开发、Android arm64 debug APK 构建，并收到用户反馈真机验收通过（未附详细设备版本与逐步日志）。v0.3.0 增加预览先行流程和浏览器伪设备轻量冒烟模板；模板不等于 Android 模拟器，原生专属行为仍按真机复验。v0.4.0 增加“许愿式开发”的需求梳理步骤和工作日志模板。v0.5.0 根据第二轮许愿式实验（多轮预览迭代、纯 Web 预览接 Tauri、debug APK 瘦身到 32.31 MiB、用户反馈真机验证通过；手机平台提示未通过开发者验证但用户明确不影响安装、不作为必解决项）继续补充构建、验证和交付边界。v0.6.0 把范围扩到 Windows 桌面 + Android 双端，加入 Windows 桌面构建差异和双端本地数据同步的前置设计卡；同步/配对规则尚未经过实战验证。v0.1.0 已完成本机 Windows + DSH `0.3.0-rc.4` 的静态检查、项目级技能发现与 `skill` 加载、隔离 profile 中的 bundle 安装与配置合成，以及对 `index.js` 注册函数的模拟验证。其它 DSH 版本、设备和发布签名按具体项目另行验证。欢迎通过 issue／PR 反馈，但请勿提交原始日志、密钥、token 或个人信息。
 
 ## 反馈与联系
 

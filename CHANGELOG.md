@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.0 — 2026-12-24
+
+- 范围升级：从“Windows 主机上的 Tauri 2 Android”扩为 **Windows 桌面 + Android 双端 Tauri 2 应用**；skill 名称保留 `android-tauri-workflow` 以兼容现有目录与调用。
+- 新增 `references/windows-desktop.md`：Windows 桌面构建工具链（MSVC Build Tools、WebView2）、构建/产物身份、桌面窗口/插件/存储差异与双端验证顺序。
+- 新增 `references/local-sync.md`：本地数据不上云但允许设备直传的边界、账密式本地配对验证、PAKE/TLS 等成熟方案、LAN 优先与蓝牙后置、发现/撤销、记录版本与删除墓碑、冲突合并、幂等/回滚、双实例到真机的验证清单。
+- `SKILL.md`：双端描述与路由、目标平台确认、双端分别验证与同步红线；`wish-to-plan.md` 增加目标平台/双端同步问题；`preview-first.md` 的构建措辞扩到 Windows 安装包并明确 WebView2 边界。
+- README、locale、package 元数据与版本更新；参考卡增至九张。同步/配对规则是前置设计检查，尚未经实战验证。
+
 ## 0.5.0 — 2026-12-24
 
 根据第二次许愿式实验（多平台积分过期管理 App，预览迭代 5 版后真机验证）的实际日志补充：

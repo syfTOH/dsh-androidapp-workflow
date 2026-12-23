@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Android/Tauri workflow (Chinese guide)",
-    "description": "Adds the Chinese-language android-tauri-workflow skill for Windows Tauri 2 Android projects: environment checks, builds, native UI, data rules and verification. Mention android-tauri-workflow in a task or invoke /android-tauri-workflow. It does not install toolchains or change projects by itself."
+    "title": "Windows + Android / Tauri workflow (Chinese guide)",
+    "description": "Adds the Chinese-language android-tauri-workflow skill for Tauri 2 Windows and Android projects on Windows: requirement planning, environment checks, builds, native UI, data rules, local device sync design and verification. Mention android-tauri-workflow in a task or invoke /android-tauri-workflow. It does not install toolchains or change projects by itself."
   }
 }
