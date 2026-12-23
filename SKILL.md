@@ -2,7 +2,7 @@
 name: android-tauri-workflow
 description: "用于 Windows + DeepSeek Harness 上的 Tauri 2 Android 应用（Vite/TS，按需 Rust/SQLite）：从模糊想法或空目录做新 app（先梳理 MVP、假设与短计划再确认），也用于首次构建、修改功能或 UI、构建报错、JDK／Android SDK／NDK／Rust／Node 缺失或安装在非默认位置、验证、打包、清理与交付。计划确认后先问用户先做功能与页面预览版还是直接打包；先判断本轮是否需要原生构建，只做必要探测；缺工具时按条件跳过，或在用户同意后最小修复。也涵盖真机 WebView、安全区、外部 API、业务数据规则与测试检查。不用于纯原生 Kotlin、Flutter、React Native、iOS 或普通非 Tauri 项目。"
 metadata:
-  version: "0.4.0"
+  version: "0.5.0"
   license: "MIT"
 ---
 
@@ -20,7 +20,7 @@ metadata:
    - 模糊许愿、从空目录做新 app、“你看着办” → `references/wish-to-plan.md`
    - 计划确认后选“先预览还是直接打包”、轻量模拟验证、少做重复打包 → `references/preview-first.md`
    - 首次配置、找不到工具、缺 JDK／SDK／NDK／Rust／Node → `references/environment-setup.md`
-   - 构建失败、ABI／缓存／体积、构建代价、核对 APK 内容 → `references/environment-build.md`
+   - 构建失败、ABI／缓存／体积、构建代价、核对 APK 内容、从纯 Web 预览接上 Tauri → `references/environment-build.md`
    - 原生界面、WebView、CSP、安全区、窄屏、定位、动画／异步 UI 状态 → `references/native-ui.md`
    - 业务规则、日期／时区、外部 API、持久化、SQLite、幂等、双实现一致性 → `references/logic-data.md`
    - 验证等级、真机复验、清理、签名凭据、交付说明 → `references/verification-delivery.md`
@@ -32,6 +32,7 @@ metadata:
 - 先分清警告与失败：`rustup` 只是管理器，不在 PATH 不等于 Rust 不可用；弃用警告、symlink 回退也不等于失败，先看实际工具、退出码和构建结果。
 - 用户选了“先预览”就遵守：功能／文案未冻结、没有得到再次确认前，不原生打包；浏览器预览通过不写成真机通过。
 - 模糊许愿时先给可确认的短计划，不先写代码；不把自己的假设写成“用户已确认”，也不替用户静默选高风险取舍。
+- 手机平台侧的“未通过开发者验证”等安装提示不等于构建或应用缺陷；用户明确不作为必解决项且不影响安装时，只记为已知非阻断项，不擅自改包名、签名或重建。
 - 不静默安装大体积 SDK／NDK，不擅自改全局 PATH／注册表，不代用户接受许可证，不打印或写入签名秘密。
 - 不通过删验证换省时；不把“测试全绿／编译成功／浏览器正常”当更高级验证。
 - 不凭旧版本经验覆盖现场配置：先查当前版本、项目文件和错误原文。

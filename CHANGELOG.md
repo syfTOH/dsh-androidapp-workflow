@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.5.0 — 2026-12-24
+
+根据第二次许愿式实验（多平台积分过期管理 App，预览迭代 5 版后真机验证）的实际日志补充：
+
+- `environment-setup`：DSH 工作区 `windows-acl workspace grant failed` 是沙箱权限问题，按诊断指引处理，不重装工具链。
+- `environment-build`：E11 从纯 Web 预览接 Tauri 时，`tauri init` 可能没给已有 `package.json` 加 `"tauri": "tauri"` 脚本，Gradle 会在 Rust 编译后才报 `Missing script: "tauri"`；E12 多次真机验收要保持 applicationId／签名／递增 versionCode 才能覆盖安装并保留数据；E9 得到第二次实战确认（245→32.31 MiB）并补子进程构建脚本。
+- `logic-data`：L10 用户提供的数据标来源与未联网核验；新增 L12 持久化数据与用户输入同样要在插入 HTML 前转义。
+- `verification-delivery`：V10 增补常见“假红”来源（夹具默认值、隐藏 DOM、日期边界、fixed 元素截图偏移）；V11 平台侧“未通过开发者验证”提示按用户口径可记为已知非阻断、非必解决项，不擅自换签名／包名；V12 第三方 logo／数据要记来源和许可。
+- `preview-first`：预览小改只跑受影响测试＋核心冒烟，冻结前再跑全量；Vite watch 忽略 artifacts／临时文件；按目标设备选 ABI（通常单 aarch64，兼容旧机才加 armv7）。
+- `wish-to-plan`：用户只是提问或讨论时不自动开始实现；确认后追加新需求按变更处理并更新计划／验收。
+- `SKILL.md`、tests 与自检同步；版本 0.5.0。
+
 ## 0.4.0 — 2026-12-23
 
 - 新增 `references/wish-to-plan.md`：面向“许愿式开发”的需求梳理——先复述目的、最多问几个关键问题并给默认选项、给含 MVP／非目标／数据权限／验收标准的短计划、等用户确认后才实现；明确不把假设写成用户已确认。

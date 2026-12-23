@@ -36,6 +36,7 @@
 - 用户已明确授权“缺的用户级依赖可以装”时，可按其授权执行用户级安装；系统级修改、许可证、可能动到现有工具链的变更仍要单独说明。
 - 不代用户接受 Android SDK 许可；不用非官方镜像或来历不明的工具链；不因为缺件就删除或卸载其他版本。
 - **把警告与失败分开看**：`sdkmanager --list_installed` 可能报 `only understands SDK XML versions up to …` 但退出 0 并列出组件；Gradle／Kotlin／AGP 的 deprecation warning 也可能不阻断。先看退出码、原始错误和最终构建结果；如果构建已成功，不要为了消除警告升级或降级整套工具链。记录警告，但不要写成失败。
+- **命令一开始就报工作区权限／沙箱错误**：若连 `Get-Date` 等只读命令都报 DSH 的 `sandbox-local: windows-acl workspace grant failed`（例如 `SetNamedSecurityInfoW failed (Win32 5)`），先按 DSH 工作区权限问题处理，不是项目或工具链故障：停下业务改动，按本机 DSH 的 `diagnose-windows-sandbox-acl` 指引诊断修复，或请用户临时切换完全权限。不要手改 ACL、不要重装工具链；修复后先用一条只读命令复验，再继续。
 - 安装／修改完成后，用同一条最小命令确认：如 `java -version`、`sdkmanager --list_installed`、`rustup target list --installed`；只有用户确实在做设备步骤时才运行 `adb devices`。必须在新终端验证时，说明新终端的 PATH／环境才生效。
 
 ## 常见缺件的最小修复（先征得同意）
