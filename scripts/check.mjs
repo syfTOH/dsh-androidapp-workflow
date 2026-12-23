@@ -135,10 +135,13 @@ const banned = [
   /(?:^|[\s"'(])[A-Za-z]:[\\/]/,
   /(?:^|[\s"'(])(?:\/Users\/|\/home\/)/,
 ]
+const publicContactEmails = new Set(['2817526596@qq.com'])
 for (const file of files) {
   const text = read(file)
   for (const pattern of banned) check(!pattern.test(text), `public file ${file} matches a private-data pattern: ${pattern}`)
-  check(!/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i.test(text), `public file ${file} contains an email-like string`)
+  for (const email of text.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi) ?? []) {
+    check(publicContactEmails.has(email.toLowerCase()), `public file ${file} contains an unexpected email-like string: ${email}`)
+  }
   check(!/-----BEGIN [A-Z ]*PRIVATE KEY-----/.test(text), `public file ${file} contains a private-key marker`)
 }
 info.push(`scanned ${files.length} public text files for private-data patterns`)
