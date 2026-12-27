@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.7.0 — 2026-12-27
+
+根据同一项目的长期实验日志（Android→Windows→双端同步尝试→Windows 自动余额→多次功能调整，日志已膨胀到 186k 字符）优化“许愿更省心、细节自己管、token 更少”：
+
+- `SKILL.md` 新增「省 token 的默认节奏」：先读一页 `PROJECT_STATE.md` 和最近日志、增量修改、同一事实只详写一处、按改动范围测试、不改原生不重打包、回复先结论、用户砍掉的方向立即停投。
+- 新增 `templates/PROJECT_STATE.md`（一页当前状态，每轮覆盖更新）；`templates/WORKLOG.md` 改为简短模板（默认 ≤20 行、不抄 README／测试清单／文档）。
+- `wish-to-plan.md`：可安全决定的实现细节不问用户；小改不重走完整问卷；用户说“按推荐默认”整批采用；方向被砍掉立即停止投入。
+- `preview-first.md`：只改 Web／文档／测试不重打包；旧产物注明对应提交和包含的改动。
+- `native-ui.md`：新增 U11，自动刷新必须有可见手动刷新入口和最近更新时间。
+- `logic-data.md`：L11 补自动数据快照的备份完整性。
+- `windows-desktop.md`：Android-only 依赖的 target/cfg/capability 隔离、第三方 Gradle 自动装 SDK 的副作用、Windows 凭据大小限制、WebView2 冒烟隔离用户数据与进程、重编 exe 哈希可能变化。
+- 自检、README、包元数据与版本更新；参考卡仍为九张。
+
 ## 0.6.0 — 2026-12-24
 
 - 范围升级：从“Windows 主机上的 Tauri 2 Android”扩为 **Windows 桌面 + Android 双端 Tauri 2 应用**；skill 名称保留 `android-tauri-workflow` 以兼容现有目录与调用。
