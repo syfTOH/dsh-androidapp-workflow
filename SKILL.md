@@ -1,8 +1,8 @@
 ---
 name: android-tauri-workflow
-description: "用于 Windows + DeepSeek Harness 上的 Tauri 2 Windows／Android 双端应用（Vite/TS，按需 Rust/SQLite）：从模糊想法或空目录做新 app（先梳理 MVP、假设与短计划再确认），也用于首次构建、修改功能或 UI、构建报错、JDK／Android SDK／NDK／Rust／Node／MSVC 缺失或安装在非默认位置、Windows 桌面构建与安卓真机验证、双端本地数据同步（局域网／蓝牙直连、本地账密式配对验证、加密、合并与冲突处理）、打包、清理与交付。计划确认后先问用户先做功能与页面预览版还是直接打包；先判断本轮是否需要原生构建，只做必要探测。也涵盖 WebView、安全区、外部 API、业务规则与测试检查。不用于纯原生 Kotlin、Flutter、React Native、iOS 或普通非 Tauri 项目。"
+description: "用于 Windows + DeepSeek Harness 上的 Tauri 2 Windows／Android 双端应用（Vite/TS，按需 Rust/SQLite）：从模糊想法或空目录做新 app（先梳理 MVP、假设与短计划再确认），也用于首次构建、修改功能或 UI、构建报错、JDK／Android SDK／NDK／Rust／Node／MSVC 缺失或安装在非默认位置、Windows 桌面构建与安卓真机验证、双端本地数据同步（局域网／蓝牙直连、本地账密式配对验证、加密、合并与冲突处理）、打包、清理与交付。计划确认后先问用户先做功能与页面预览版还是直接打包；先判断本轮是否需要原生构建，只做必要探测。也涵盖 WebView、安全区、深色主题／登录账户／选择器／图标等 UX 细节、外部 API、业务规则与测试检查。不用于纯原生 Kotlin、Flutter、React Native、iOS 或普通非 Tauri 项目。"
 metadata:
-  version: "0.7.0"
+  version: "0.8.0"
   license: "MIT"
 ---
 
@@ -23,6 +23,7 @@ metadata:
    - 构建失败、ABI／缓存／体积、构建代价、核对 APK 内容、从纯 Web 预览接上 Tauri → `references/environment-build.md`
    - 原生界面、WebView、CSP、安全区、窄屏、定位、动画／异步 UI 状态 → `references/native-ui.md`
    - 业务规则、日期／时区、外部 API、持久化、SQLite、幂等、双实现一致性 → `references/logic-data.md`
+   - 深色／主题、登录与切换账号、平台选择器、快捷输入、图标头像、总额汇总、入口可发现性 → `references/ux-polish.md`
    - 验证等级、真机复验、清理、签名凭据、交付说明 → `references/verification-delivery.md`
    - Windows 桌面构建／Windows 与 Android 差异／同一套前端扩到桌面 → `references/windows-desktop.md`
    - Windows + Android 本地数据互通、账密式配对、局域网／蓝牙直连、合并与冲突 → `references/local-sync.md`
