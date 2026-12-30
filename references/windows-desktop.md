@@ -21,8 +21,8 @@
 - **数据存储是两份**：Android WebView 的 localStorage 与 Windows WebView2 的 localStorage 内核/路径/权限都不同；即使 identifier 和前端版本一样也不会自动共享。要把两端数据打通，先有统一记录层与迁移，再按 `local-sync.md` 设计同步；不要把 WebView localStorage 当成共享数据库。
 - **界面**：桌面有鼠标、键盘、窗口缩放、滚动条；不要把移动端的安全区、触摸长按、系统返回键、权限弹窗逻辑直接套到桌面。至少测桌面默认窗口、最小宽度、缩放以及窄窗；`env(safe-area-inset-*)`、`insets` 的原生 Android 分支要有 Windows 条件路径。
 - **插件/权限**：`src-tauri/capabilities` 可按窗口/平台限制；只在 Android 可用的插件命令（例如定位插件）在 Windows 上可能没有实现。按平台降级并提示“不适用”，不要只为 Windows 编译通过就假设所有插件命令可用。
-- **平台专用依赖要隔离**：Android-only 依赖放 Cargo 的 `target.'cfg(target_os = "android")'.dependencies`，Rust 插件注册用 `#[cfg(target_os = "android")]`，capability 单独文件加 `platforms:["android"]`；否则其 Windows 绑定可能与 Tauri 的 `windows` crate 版本冲突而编译失败。加这类依赖后至少做一次 Windows 编译检查。第三方 Gradle 可能自动下载不同 `compileSdk` 的 SDK 平台（实测约 98 MiB）；记录这种机器副作用并告知用户，别以为“没手工装过”。
-- **系统凭据存储**：Windows Credential Manager 的单个密码字段有长度限制，大的 OAuth token JSON 可能一次写不进（实测约 3.6k 字符会失败）；用分片或合适的加密存储并校验读写，不把 token 写日志。Android 的应用私有文件（0600）不等于 Keystore 加密，文档要如实写差别。
+- **平台专用依赖要隔离**：Android-only 依赖放 Cargo 的 `target.'cfg(target_os = "android")'.dependencies`，Rust 插件注册用 `#[cfg(target_os = "android")]`，capability 单独文件加 `platforms:["android"]`；否则其 Windows 绑定可能与 Tauri 的 `windows` crate 版本冲突而编译失败。加这类依赖后至少做一次 Windows 编译检查。第三方 Gradle 依赖可能自动下载额外的 SDK 平台（历史观测约 98 MiB）；记录这种机器副作用并告知用户，别以为“没手工装过”。
+- **系统凭据存储**：Windows Credential Manager 的单个密码字段有长度限制，大的 OAuth token JSON 可能一次写不进（历史观测约 3.6k 字符会失败）；用分片或合适的加密存储并校验读写，不把 token 写日志。Android 的应用私有文件（0600）不等于 Keystore 加密，文档要如实写差别。
 - **文件系统/路径**：Windows 路径、大小写不敏感、文件锁、单实例、Startup 等与 Android 不同；跨端同步/备份若写文件，先在 Windows 上验证原子写、重命名和并发访问。
 
 ## 自动化冒烟：隔离用户数据
@@ -31,10 +31,10 @@
 - WebView2 的 user data 目录是共享的；用户已把 app 开着时再启动一个可能报 `Failed to setup app: failed to create webview: HRESULT(0x8007139F)`。不要杀用户进程；用临时 `WEBVIEW2_USER_DATA_FOLDER`／隔离 profile 启动测试实例。
 - 调试端口先检查占用或用空闲端口；端口上连着无关页面时不要乱清/杀其他进程。关闭测试实例，确认无残留进程。
 
-## 双端迭代的默认顺序
+## 若计划做本地同步：迭代顺序（可选）
 
 1. Windows 桌面先跑通现有功能与本地数据读取（同一套前端逻辑；必要时加平台适配层）。
-2. 统一记录/存储层和 schema 迁移，先保留导出/导入备份。
+2. 只有要做同步时，才统一记录/存储层和 schema 迁移，先保留导出/导入备份。
 3. 再做纯逻辑同步引擎与本机双实例测试，最后接 Windows↔Android 的无线连接（见 `local-sync.md`）。
 4. 每层验证分别记录：浏览器预览、Windows 桌面、Android、真机；不要用低一级的结果替代高一级。
 

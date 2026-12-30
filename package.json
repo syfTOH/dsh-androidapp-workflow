@@ -1,6 +1,6 @@
 {
   "name": "dsh-android-tauri-workflow",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "description": "DeepSeek Harness skill for Tauri 2 Windows and Android app development, including local device sync",
   "license": "MIT",
   "author": "android-tauri-workflow contributors",

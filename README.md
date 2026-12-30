@@ -18,9 +18,9 @@
 - 业务规则：单一事实来源、具体值断言、幂等／删除语义、时间测试、真实 SQLite 验证。
 - 原生界面：WebView、安全区、窄屏、动画与 UI 状态；只在真机验证之后才说真机可用。
 - Windows 桌面：补 Windows 构建工具链（MSVC、WebView2）与桌面差异；同一套前端扩到 Windows 之前，先验证桌面端真的能构建、能运行。
-- 双端本地互通：局域网／热点／蓝牙直连、本地账密式配对验证、加密、删除墓碑、冲突合并与失败回滚的设计与验收边界；不引入云端。
+- 双端本地互通：局域网／热点／蓝牙直连、本地账号／口令式配对验证、加密、删除墓碑、冲突合并与失败回滚的设计与验收边界；不引入云端。
 - 省 token 的长期节奏：用一页 `PROJECT_STATE.md` 摘要替代反复通读大日志；日志短写、验证按改动范围、只改 Web／文档不重打包。
-- 用户体验细节：深色模式全页检查、登录／切换账号入口、平台选择器折叠与检索、按单位汇总、学习型快捷项、图标安全区、表单模式互斥等。
+- 用户体验细节：深色模式全页检查、账号与身份入口、选择器折叠与检索、按口径和单位汇总、记忆型快捷输入、图标安全区、表单模式互斥、派生数量与终态归档等。
 - 交付：分层验证、清理前先保住成品、签名凭据不进日志、未运行的验证不报通过。
 
 ## 适用范围
@@ -78,10 +78,10 @@ git clone $repo $target
 | 构建失败、ABI／缓存／体积、构建代价、核对 APK | [`references/environment-build.md`](references/environment-build.md) |
 | WebView、安全区、窄屏、动画、界面状态 | [`references/native-ui.md`](references/native-ui.md) |
 | 业务规则、数据、SQLite、幂等、日期、双实现一致性 | [`references/logic-data.md`](references/logic-data.md) |
-| 深色／主题、登录与切换账号、平台选择器、快捷输入、图标头像、总额汇总、入口可发现性 | [`references/ux-polish.md`](references/ux-polish.md) |
+| 深色／主题与可访问性、账号与身份切换、选择器与表单、快捷输入、图标头像、统计汇总、状态与归档、入口可发现性 | [`references/ux-polish.md`](references/ux-polish.md) |
 | 验证等级、真机复验、清理、签名凭据、交付 | [`references/verification-delivery.md`](references/verification-delivery.md) |
 | Windows 桌面构建、Windows 与 Android 差异、同一套前端扩到桌面 | [`references/windows-desktop.md`](references/windows-desktop.md) |
-| Windows+Android 本地数据互通、账密式配对、局域网／蓝牙、合并冲突 | [`references/local-sync.md`](references/local-sync.md) |
+| Windows+Android 本地数据互通、账号／口令式配对、局域网／蓝牙、合并冲突 | [`references/local-sync.md`](references/local-sync.md) |
 
 环境相关的一条硬边界：**不静默安装大体积 SDK／NDK、不改全局 PATH／注册表、不代用户接受许可证**。缺失阻断交付时，agent 应先说明要装什么、从哪装、会改动哪里，用户同意后才执行并验证。
 
@@ -121,7 +121,7 @@ npm pack --dry-run
 
 自检覆盖：frontmatter、描述长度、引用文件存在性、体积提示，以及有限的路径／邮箱／私钥标记扫描（启发式，仍需人工复核）。手工情境见 [`tests/scenarios.md`](tests/scenarios.md)。
 
-v0.2.0 在一次真实天气 app 实验中，按本 skill 从空目录完成 Tauri 2 + Vite／TS 开发、Android arm64 debug APK 构建，并收到用户反馈真机验收通过（未附详细设备版本与逐步日志）。v0.3.0 增加预览先行流程和浏览器伪设备轻量冒烟模板；模板不等于 Android 模拟器，原生专属行为仍按真机复验。v0.4.0 增加“许愿式开发”的需求梳理步骤和工作日志模板。v0.5.0 根据第二轮许愿式实验（多轮预览迭代、纯 Web 预览接 Tauri、debug APK 瘦身到 32.31 MiB、用户反馈真机验证通过；手机平台提示未通过开发者验证但用户明确不影响安装、不作为必解决项）继续补充构建、验证和交付边界。v0.6.0 把范围扩到 Windows 桌面 + Android 双端，加入 Windows 桌面构建差异和双端本地数据同步的前置设计卡；同步/配对规则尚未经过实战验证。v0.7.0 根据同项目后续多轮日志（跨平台构建、自动余额、版本反复调整）加入省 token 的默认节奏、一页状态摘要模板、精简日志、平台专用依赖隔离和 Windows 自动化冒烟隔离规则。v0.8.0 根据后续体验级迭代新增 UX 细节卡（登录与账户、深色模式、选择器、汇总、图标等）。v0.9.0 根据 v0.8.6 的已用／剩余量、用完归档、新余额入口、自动来源分组、换算估算与 CSS 作用域修复补充 UX／业务规则。v0.1.0 已完成本机 Windows + DSH `0.3.0-rc.4` 的静态检查、项目级技能发现与 `skill` 加载、隔离 profile 中的 bundle 安装与配置合成，以及对 `index.js` 注册函数的模拟验证。其它 DSH 版本、设备和发布签名按具体项目另行验证。欢迎通过 issue／PR 反馈，但请勿提交原始日志、密钥、token 或个人信息。
+v0.2.0 在一次真实天气 app 实验中，按本 skill 从空目录完成 Tauri 2 + Vite／TS 开发、Android arm64 debug APK 构建，并收到用户反馈真机验收通过（未附详细设备版本与逐步日志）。v0.3.0 增加预览先行流程和浏览器伪设备轻量冒烟模板；模板不等于 Android 模拟器，原生专属行为仍按真机复验。v0.4.0 增加“许愿式开发”的需求梳理步骤和工作日志模板。v0.5.0 根据第二轮许愿式实验（多轮预览迭代、纯 Web 预览接 Tauri、debug APK 瘦身到 32.31 MiB、用户反馈真机验证通过；手机平台提示未通过开发者验证但用户明确不影响安装、不作为必解决项）继续补充构建、验证和交付边界。v0.6.0 把范围扩到 Windows 桌面 + Android 双端，加入 Windows 桌面构建差异和双端本地数据同步的前置设计卡；同步/配对规则尚未经过实战验证。v0.7.0 根据同项目后续多轮日志（跨平台构建、自动余额、版本反复调整）加入省 token 的默认节奏、一页状态摘要模板、精简日志、平台专用依赖隔离和 Windows 自动化冒烟隔离规则。v0.8.0 根据后续体验级迭代新增 UX 细节卡（登录与账户、深色模式、选择器、汇总、图标等）。v0.9.0 根据 v0.8.6 的已用／剩余量、用完归档、新余额入口、自动来源分组、换算估算与 CSS 作用域修复补充 UX／业务规则。v0.10.0 将 UX 与数据规则通用化：去掉特定产品的默认对象，保留 Tauri 2 Windows/Android 技术栈范围。v0.1.0 已完成本机 Windows + DSH `0.3.0-rc.4` 的静态检查、项目级技能发现与 `skill` 加载、隔离 profile 中的 bundle 安装与配置合成，以及对 `index.js` 注册函数的模拟验证。其它 DSH 版本、设备和发布签名按具体项目另行验证。欢迎通过 issue／PR 反馈，但请勿提交原始日志、密钥、token 或个人信息。
 
 ## 反馈与联系
 

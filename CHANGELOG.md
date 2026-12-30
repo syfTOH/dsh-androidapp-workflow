@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.10.0 — 2026-12-30
+
+内容通用化（仍限定 Tauri 2 Windows/Android 技术栈）：
+
+- 重写 `references/ux-polish.md`：X1–X17 改为通用 UX 模式（账号／身份、选择器与表单、统计口径、派生数量、终态归档、自动与手动数据、换算估算、CSS 作用域等），具体产品词只作为括号例子；去掉余额、积分、tokens、plan、WorkBuddy、`.hero-stats` 等默认对象。
+- `SKILL.md` 的 description、UX 路由和红线改用通用类别词；版本 0.10.0。
+- `logic-data.md`（L3、L5、L8、L10–L13）、`native-ui.md`（U6、U8–U11）、`verification-delivery.md`（V8–V11）、`preview-first.md`（数据流、设备能力、数据源、验收清单）、`local-sync.md`（同步范围、用户数据、口令用词）、`windows-desktop.md`（观测数字、同步迭代为条件步骤）、`environment-build.md`（E9 去掉项目专属数字）改为通用表述。
+- `tests/scenarios.md` 的标题与 17–23、37–42、56、60–74 改为通用示例；README 特性与路由同步。
+
 ## 0.9.0 — 2026-12-30
 
 根据 v0.8.6 的体验迭代与真机反馈更新 UX／业务规则：
