@@ -2,7 +2,7 @@
 name: android-tauri-workflow
 description: "用于 Windows + DeepSeek Harness 上的 Tauri 2 Windows／Android 双端应用（Vite/TS，按需 Rust/SQLite）：从模糊想法或空目录做新 app（先梳理 MVP、假设与短计划再确认），也用于首次构建、修改功能或 UI、构建报错、JDK／Android SDK／NDK／Rust／Node／MSVC 缺失或安装在非默认位置、Windows 桌面构建与安卓真机验证、双端本地数据同步（局域网／蓝牙直连、本地账号／口令式配对验证、加密、合并与冲突处理）、打包、清理与交付。计划确认后先问用户先做功能与页面预览版还是直接打包；先判断本轮是否需要原生构建，只做必要探测。也涵盖 WebView、安全区、深色主题／可访问性、账号与身份、选择器与表单、图标与素材、统计汇总、状态归档等 UX 细节、外部 API、业务规则与测试检查。不用于纯原生 Kotlin、Flutter、React Native、iOS 或普通非 Tauri 项目。"
 metadata:
-  version: "0.10.0"
+  version: "0.10.1"
   license: "MIT"
 ---
 

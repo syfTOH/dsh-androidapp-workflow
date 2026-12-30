@@ -25,7 +25,7 @@
 
 ## 适用范围
 
-- 首版只面向 **Windows + DeepSeek Harness**；以本机 DSH `0.3.0-rc.4` 为验证基线，其他版本未实测。
+- 只面向 **Windows + DeepSeek Harness**；已在 DSH `0.3.0-rc.4` 与 `0.4.0-rc.2` 上验证，其他版本未实测。
 - 面向 Tauri 2 项目，支持 Android 与 Windows 桌面端，前端通常为 Vite + TypeScript，按需涉及 Rust、SQLite。
 - 不覆盖纯原生 Kotlin、Flutter、React Native、iOS 或普通非 Tauri 项目。
 - 它是指导 skill，**不捆绑编译器或 SDK**。首次构建仍需要本机有或由用户同意安装 Windows 的 MSVC Build Tools／WebView2、JDK、Android SDK／NDK、Rust 等工具；双端同步协议尚未经过仓库自身的实战验证，规则是设计前置检查。
