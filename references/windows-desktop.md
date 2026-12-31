@@ -15,6 +15,7 @@
 - 同一版本重编 exe 的哈希可能变化（并非逐字节可复现）；每次发最终产物都以最后一次重建的实际哈希／文件为准，旧副本与文档要一起更新，不把旧哈希当交付值。
 - `tauri.conf.json` 的 `identifier`、`productName`、图标、版本与前端配置两端共用；Windows 上的窗口标题/大小/可调整尺寸（`resizable`）也属于桌面体验，需要单独检查。
 - 没有 Windows 构建环境时，不要用浏览器预览或只在 Android 上编译通过来替代 Windows 桌面验证。
+- 首次从纯 Web 接入 Tauri 时，`tauri init` 的默认值（占位 identifier、默认窗口尺寸、默认 Cargo 包/lib 名）不能直接交付：按项目改 identifier/productName/窗口/图标，并同步 `main.rs` 等引用；已有旧应用时不要改 identity/签名，否则无法覆盖升级。长构建被会话重置或后台 job 丢失后，先查产物与进程再续跑，不要同时启动第二个构建。
 
 ## 与 Android 的差异
 
